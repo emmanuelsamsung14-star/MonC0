@@ -46,4 +46,4 @@ jobs:
 
       - name: Run Pytest Test Suite
         run: |
-          python -m pytest -v test_c0_archive_validator_v4.py
+          python -m pytest -v test_c0_archive_validator_v4.py test_c0_json.py
