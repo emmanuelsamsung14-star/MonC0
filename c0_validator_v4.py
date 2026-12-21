@@ -431,7 +431,7 @@ def validate_c0_report(
                         )
                     )
 
-    # F-03 validation (Metrological freeze: ONLY check finiteness under C0-E013, NO val <= seuil C0-E008 check)
+    # F-03 validation (Réouverture métrologique F-03 / C0-E014 : contrôle du seuil plancher v > s validé par P-19)
     if "F-03" in by_id:
         idx, f03 = by_id["F-03"]
         path = f"$.assertions[{idx}]"
@@ -445,6 +445,13 @@ def validate_c0_report(
                     ValidationErrorItem(
                         C0ErrorCode.MISSING_OR_NONFINITE_BOUND, "business", f"{path}.valeur_mesuree",
                         "F-03 PASS assertion requires finite measurement and threshold."
+                    )
+                )
+            elif val3 <= seuil3 + tol:
+                business_issues.append(
+                    ValidationErrorItem(
+                        C0ErrorCode.LOWER_BOUND_NOT_STRICTLY_EXCEEDED, "business", f"{path}.statut",
+                        f"F-03 measurement {val3} must strictly exceed lower bound threshold {seuil3}."
                     )
                 )
 

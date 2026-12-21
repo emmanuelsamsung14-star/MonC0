@@ -286,15 +286,16 @@ def test_f03_business_layer_e013_isolated(base_report=None):
     assert C0ErrorCode.MISSING_OR_NONFINITE_BOUND in [item.code for item in res.business_issues]
 
 
-def test_f03_val_le_seuil_not_rejected_due_to_freeze(base_report=None, base_schema=None):
+def test_f03_val_le_seuil_rejected_after_reopening(base_report=None, base_schema=None):
+    """Vérifie le rejet de F-03 lorsque la valeur mesurée ne dépasse pas strictement le seuil plancher (réouverture suite à P-19)."""
     if base_report is None: base_report = _get_base_report()
     if base_schema is None: base_schema = _get_base_schema()
     report = copy.deepcopy(base_report)
     f03 = _by_id(report, "F-03")
     f03["valeur_mesuree"] = 1.0e-15  # <= seuil_reference (1.0e-12)
     res = validate_c0_report(report, base_schema)
-    # Under freeze, F-03 measurement <= threshold does NOT trigger C0-E008
-    assert C0ErrorCode.LOWER_BOUND_NOT_STRICTLY_EXCEEDED not in res.codes
+    assert not res.is_valid
+    assert C0ErrorCode.LOWER_BOUND_NOT_STRICTLY_EXCEEDED in res.codes
 
 
 def test_archive_valide_avec_assertion_reserved(base_report=None, base_schema=None):
