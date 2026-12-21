@@ -1,7 +1,7 @@
-# Requirements lockfile for C0 Archive Validation CI v3
+# Requirements lockfile for C0 Archive Validation CI v4
 jsonschema==4.26.0 \
+    --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce \
     --hash=sha256:663fb9392e9bb0d1ef10fb4e9c719e7cf8ee0c46b5a3e1bc9ec95eb13f8c5b05 \
     --hash=sha256:88924b17f694e9f90647ad23c4a45a33c2a95e7c813a48e89f9296561f55a123
 pytest==9.2.0 \
-    --hash=sha256:7a922379124fbcf8c8574d53869a8e2e50cfb63f5339b6b72a6b22b794f86f32 \
-    --hash=sha256:9123847192847192847192847192847192847192847192847192847192847192
+    --hash=sha256:7a922379124fbcf8c8574d53869a8e2e50cfb63f5339b6b72a6b22b794f86f32
