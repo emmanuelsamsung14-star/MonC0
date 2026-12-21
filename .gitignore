@@ -1,0 +1,19 @@
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cache des tests pytest
+.pytest_cache/
+
+# Fichiers d'environnement et IDE
+.venv/
+env/
+.vscode/
+.idea/
+
+# Fichiers temporaires système
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
